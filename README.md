@@ -1,6 +1,6 @@
 # KPI-X: Explainable KPI Intelligence and Decision Analytics Platform
 
-KPI-X computes business KPIs from a SQL warehouse, flags when one moves, explains why with graded evidence, forecasts the next 28 days, judges A/B tests, and answers questions in plain language without letting a language model invent a number.
+KPI-X computes business KPIs from a SQL warehouse, flags when one moves, explains why with graded evidence, forecasts the next 28 days, judges A/B tests, and answers questions in plain language without letting a language model invent a number.Live dashboard: https://kpi-x-dashboard.vercel.app
 
 It runs on **Lumen**, a fictional freemium collaboration-software company, with seeded synthetic data (2024-01-01 to 2025-12-31, about 298k customers, 11.4M sessions, 10.6M events, 265k transactions). Incidents were planted in the data, so every detector and explainer is scored against a known answer. Nothing here describes a real business, and all results measure recovery of planted truth.
 
