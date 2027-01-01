@@ -1,0 +1,7 @@
+segment,n,share_of_customers,share_of_revenue_365,pct_paying,mean_revenue_365,payer_churn_90d,free_conversion_90d,median_days_since_activity,mean_features
+High-value loyal,14906,0.0585,0.947,0.9726,2188.925,0.0677,0.0,1.0,3.1799
+Dormant free users,191772,0.7529,0.0384,0.0,6.8999,,0.0002,316.0,0.0
+Lapsing free users,11288,0.0443,0.007,0.0003,21.2928,0.0,0.0,64.0,1.4691
+Upgrade-curious free users (hesitant),13169,0.0517,0.0035,0.0879,9.2747,0.1088,0.0041,6.0,3.1385
+New users,13217,0.0519,0.0024,0.02,6.1864,0.1212,0.0185,7.0,1.2738
+Lapsing new users,10348,0.0406,0.0017,0.0042,5.6899,0.1628,0.0008,32.0,1.271

@@ -1,0 +1,22 @@
+kpi_name,display_name,unit,direction
+revenue,Revenue,usd,higher_is_better
+mau,Monthly Active Users,count,higher_is_better
+arpu,ARPU,usd,higher_is_better
+conversion_rate,Visitor-to-Signup Conversion,pct,higher_is_better
+paid_conversion_rate,Signup-to-Paid Conversion (30d),pct,higher_is_better
+retention,D30 Retention,pct,higher_is_better
+churn,Monthly Subscription Churn,pct,lower_is_better
+cac,CAC (paid channels),usd,lower_is_better
+ltv,LTV (simple),usd,higher_is_better
+aov,Average Order Value,usd,higher_is_better
+gross_margin,Gross Margin,pct,higher_is_better
+session_duration,Avg Session Duration,seconds,higher_is_better
+activation_rate,Activation Rate (7d),pct,higher_is_better
+feature_adoption,Advanced Feature Adoption,pct,higher_is_better
+customer_acquisition,New Signups,count,higher_is_better
+marketing_roi,Marketing ROI (90-day),ratio,higher_is_better
+visits,Traffic (acquisition visits),count,higher_is_better
+mrr_churn,MRR Churn (monthly),pct,lower_is_better
+marketing_spend,Marketing Spend,usd,lower_is_better
+new_paying_customers_paid,New Payers (paid channels),count,higher_is_better
+avg_mrr,Average MRR per Subscription,usd,higher_is_better

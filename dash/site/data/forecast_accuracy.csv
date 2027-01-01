@@ -1,0 +1,5 @@
+series,model,mape_heldout,total28_ape_heldout,skill_vs_snaive_heldout
+conversion,sarimax,5.5744,3.9761,0.0199
+dau,sarimax,1.9601,1.8233,0.3852
+retention,naive,7.0411,5.6179,0.0007
+revenue,ma28,14.2025,3.872,0.2587

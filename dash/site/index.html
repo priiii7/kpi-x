@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPI-X Lumen Dashboard</title>
+<meta name="description" content="Dashboard for KPI-X, an explainable KPI analytics platform, built on a synthetic SaaS company.">
+<style>
+:root{--color-fg:#1d2433;--color-fg-muted:#5c6577;--color-bg:#f6f7f9;--color-panel:#ffffff;--color-border-line:#dfe3ea;--color-ok:#1a7f4b;--color-warn:#a15c00;--color-bad:#c0342b;
+--series-1:#2f5fd0;--series-2:#d9822b;--series-3:#3a9d8f;--cds-chart-grid:#e6e9ef;--cds-chart-axis:#9aa3b2;--cds-chart-reference:#9aa3b2;--cds-chart-muted:#b3bac7;--cds-text-secondary:#5c6577;
+--cds-surface-popover:#ffffff;--cds-border:#dfe3ea;--cds-shadow-popover:0 4px 14px rgba(20,30,50,.15);
+--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-pad-lg:16px;--cds-radius:10px;
+--font-anthropic-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:"Source Serif 4",Georgia,serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--color-fg:#e8ebf2;--color-fg-muted:#a3acbd;--color-bg:#10141c;--color-panel:#181d28;--color-border-line:#2a3242;--color-ok:#4cc38a;--color-warn:#e0a24a;--color-bad:#ef6f66;
+--series-1:#7ea2ff;--series-2:#f0a55a;--series-3:#61c7b8;--cds-chart-grid:#252c3a;--cds-chart-axis:#5d677b;--cds-chart-reference:#6b768b;--cds-chart-muted:#566078;--cds-text-secondary:#a3acbd;--cds-surface-popover:#1d2331;--cds-border:#2a3242;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);color-scheme:dark}}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
+body{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#dash-root{max-width:1080px;margin:0 auto}
+.dash-select{font:inherit;padding:6px 10px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-panel);color:var(--color-fg)}
+.foot{margin-top:24px;font-size:13px;color:var(--color-fg-muted)}
+.foot a{color:inherit}
+
+.kx{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.kx h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.kx h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.kx p{margin:0;line-height:1.5}
+.kx .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.kx .tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--color-border-line);padding-bottom:var(--cds-gap-sm)}
+.kx .tab{font:inherit;font-size:var(--cds-font-size-caption);padding:6px 12px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-bg);color:var(--color-fg-muted);cursor:pointer}
+.kx .tab[aria-selected="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.kx .tab:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.kx section{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.kx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.kx .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.kx .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.kx .big{font-family:var(--font-anthropic-serif);font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums;margin:4px 0}
+.kx .chg{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.kx .good{color:var(--color-ok)} .kx .badc{color:var(--color-bad)} .kx .flat{color:var(--color-fg-muted)}
+.kx .chart{width:100%;min-height:260px}
+.kx .chart svg{display:block;width:100%;height:auto}
+.kx .spark{height:34px;margin-top:6px}
+.kx .tw{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.kx table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.kx th,.kx td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.kx th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.kx td.n,.kx th.n{text-align:right}
+.kx .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid currentColor;white-space:nowrap}
+.kx .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.kx .row2>*{min-width:0}
+.kx .ctl{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.kx .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);color:var(--cds-text-secondary);font-size:12px;padding:6px 8px;border-radius:6px;white-space:nowrap;z-index:5}
+.kx .rel{position:relative}
+.kx .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);max-width:70ch}
+.kx details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.kx details summary{cursor:pointer}
+.kx .bar{fill:var(--color-fg)}
+
+[hidden]{display:none!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+</head><body><div id="dash-root">
+<div class="kx" id="kx">
+<div>
+<h1 id="title">Lumen KPI Intelligence</h1>
+<p class="sub" id="subtitle">Synthetic data for a fictional SaaS company, 2024-01-01 to 2025-12-31. Built from the KPI-X warehouse, detectors and models.</p>
+</div>
+<p id="takeaway"><span data-draw="takeaway">—</span></p>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-tab="overview" id="tab-overview" aria-selected="true">Overview</button>
+<button class="tab" role="tab" data-tab="trends" id="tab-trends" aria-selected="false">KPI trends</button>
+<button class="tab" role="tab" data-tab="health" id="tab-health" aria-selected="false">Health</button>
+<button class="tab" role="tab" data-tab="anomalies" id="tab-anomalies" aria-selected="false">Anomalies and root cause</button>
+<button class="tab" role="tab" data-tab="forecast" id="tab-forecast" aria-selected="false">Forecast</button>
+<button class="tab" role="tab" data-tab="experiments" id="tab-experiments" aria-selected="false">Experiments</button>
+<button class="tab" role="tab" data-tab="segments" id="tab-segments" aria-selected="false">Segments and churn</button>
+<button class="tab" role="tab" data-tab="quality" id="tab-quality" aria-selected="false">Data quality</button>
+</div>
+
+<section data-page="overview" id="overview">
+<div class="grid" id="cards">
+<div class="card"><div class="lab">Revenue (Dec 2025)</div><div class="big" data-draw="v-revenue">—</div><div class="chg" data-draw="c-revenue">—</div><div class="spark" data-draw="s-revenue"></div></div>
+<div class="card"><div class="lab">Monthly active users</div><div class="big" data-draw="v-mau">—</div><div class="chg" data-draw="c-mau">—</div><div class="spark" data-draw="s-mau"></div></div>
+<div class="card"><div class="lab">Visitor-to-signup conversion</div><div class="big" data-draw="v-conversion_rate">—</div><div class="chg" data-draw="c-conversion_rate">—</div><div class="spark" data-draw="s-conversion_rate"></div></div>
+<div class="card"><div class="lab">Signup-to-paid conversion (30d)</div><div class="big" data-draw="v-paid_conversion_rate">—</div><div class="chg" data-draw="c-paid_conversion_rate">—</div><div class="spark" data-draw="s-paid_conversion_rate"></div></div>
+<div class="card"><div class="lab">Monthly subscription churn</div><div class="big" data-draw="v-churn">—</div><div class="chg" data-draw="c-churn">—</div><div class="spark" data-draw="s-churn"></div></div>
+<div class="card"><div class="lab">ARPU</div><div class="big" data-draw="v-arpu">—</div><div class="chg" data-draw="c-arpu">—</div><div class="spark" data-draw="s-arpu"></div></div>
+</div>
+<div class="card"><h2 id="h-rev">Monthly revenue</h2><div class="chart rel" data-draw="ch-revenue"></div>
+<p class="note">Each card shows the latest month against the month before and against the same month a year earlier. Green means the move is good for the business, red means bad. Each card uses the latest month with data, which is earlier than December for KPIs that need time to mature, such as signup-to-paid conversion.</p></div>
+</section>
+
+<section data-page="trends" id="trends" hidden>
+<div class="ctl"><label for="kpi-pick" class="lab">KPI</label><select class="dash-select" id="kpi-pick" data-draw="kpi-pick" data-source="kpi_monthly" aria-label="KPI"></select></div>
+<div class="card"><h2 data-draw="trend-title" id="h-trend">—</h2><div class="chart rel" data-draw="ch-trend"></div><p class="note" data-draw="trend-note">—</p></div>
+</section>
+
+<section data-page="health" id="health" hidden>
+<h2 id="h-health">KPI health, latest complete month</h2>
+<p class="note">Health runs from 0 (bad) to 100 (healthy). It combines distance from a 6-month baseline, trend, volatility, distance from a 12-month median and forecast surprise, counting only moves in the wrong direction. Weights were fitted on labelled historical incidents and shrunk toward equal weights.</p>
+<div class="tw"><table data-source="health" data-row-key="kpi" id="t-health"><thead><tr><th data-field="display_name">KPI</th><th data-field="month">Month</th><th class="n" data-field="health">Health</th><th data-field="status">Status</th><th data-field="explanation">What the score says</th></tr></thead><tbody data-draw="health-body"></tbody></table></div>
+</section>
+
+<section data-page="anomalies" id="anomalies" hidden>
+<div class="ctl"><label for="an-pick" class="lab">Show</label><select class="dash-select" id="an-pick" aria-label="Alert filter"><option value="all">All alerts</option><option value="planted">Alerts that overlap a planted incident</option></select></div>
+<p class="note" data-draw="an-summary">—</p>
+<div class="tw"><table data-source="anomalies" data-row-key="series,start" id="t-an"><thead><tr><th data-field="series">Series</th><th data-field="start">Start</th><th data-field="end">End</th><th class="n" data-field="expected">Expected</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="deviation_pct">Deviation %</th><th data-field="severity">Severity</th><th data-field="true_event">Planted incident</th></tr></thead><tbody data-draw="an-body"></tbody></table></div>
+<h2 id="h-rca">Root cause evidence</h2>
+<p class="note">Three evidence levels. Contribution (T1) is exact arithmetic on which slice carries the change. Placebo p (T2) compares the slice with event-free history. DiD ratio (T3) is a difference-in-differences against unaffected slices; it is quasi-causal and assumes parallel trends. A top contributor marked "no" means the method named the wrong slice for that case.</p>
+<div class="tw"><table data-source="rca" data-row-key="case" id="t-rca"><thead><tr><th data-field="case">Case</th><th data-field="top_contributor">Top contributor</th><th data-field="top_is_truth">Matches the planted cause</th><th class="n" data-field="T2_placebo_p">T2 placebo p</th><th class="n" data-field="T3_did_ratio">T3 DiD ratio</th></tr></thead><tbody data-draw="rca-body"></tbody></table></div>
+</section>
+
+<section data-page="forecast" id="forecast" hidden>
+<div class="ctl"><label for="fc-pick" class="lab">Series</label><select class="dash-select" id="fc-pick" aria-label="Forecast series"><option value="revenue">Daily revenue</option><option value="dau">Daily active users</option><option value="conversion">Visitor-to-signup conversion</option></select></div>
+<div class="card"><h2 data-draw="fc-title" id="h-fc">—</h2><div class="chart rel" data-draw="ch-fc"></div><p class="note" data-draw="fc-note">—</p></div>
+<div class="tw"><table data-source="forecast_accuracy" data-row-key="series" id="t-fca"><thead><tr><th data-field="series">Series</th><th data-field="model">Selected model</th><th class="n" data-field="mape_heldout">Held-out MAPE %</th><th class="n" data-field="total28_ape_heldout">28-day total error %</th><th class="n" data-field="skill_vs_snaive_heldout">Skill vs seasonal naive</th></tr></thead><tbody data-draw="fca-body"></tbody></table></div>
+<p class="note">Models were chosen on walk-forward folds 1 to 6 and scored on folds 7 to 12. Retention-style inputs are only used up to what was observable at each forecast origin. Positive skill means better than repeating last season; negative means worse.</p>
+</section>
+
+<section data-page="experiments" id="experiments" hidden>
+<p class="note">Lift is the absolute change in the primary rate with a Newcombe 95% interval. A test ships only if the interval's lower bound clears the practical threshold, so significance alone never ships.</p>
+<div class="card"><h2 id="h-exp">Lift and interval by experiment</h2><div class="chart rel" data-draw="ch-exp"></div></div>
+<div class="tw"><table data-source="experiments" data-row-key="experiment_id" id="t-exp"><thead><tr><th data-field="name">Experiment</th><th data-field="decision">Decision</th><th class="n" data-field="abs_lift">Lift (pp)</th><th class="n" data-field="p_value">p</th><th class="n" data-field="srm_p">SRM p</th><th data-field="reason">Reason</th></tr></thead><tbody data-draw="exp-body"></tbody></table></div>
+</section>
+
+<section data-page="segments" id="segments" hidden>
+<div class="row2">
+<div class="card"><h2 id="h-seg">Share of customers and share of revenue</h2><div class="chart rel" data-draw="ch-seg"></div></div>
+<div class="card"><h2 id="h-churn">What drives payer churn risk</h2><div class="chart rel" data-draw="ch-churn"></div><p class="note">Mean absolute SHAP value per feature in the churn model, which scores paying customers only.</p></div>
+</div>
+<div class="tw"><table data-source="segments" data-row-key="segment" id="t-seg"><thead><tr><th data-field="segment">Segment</th><th class="n" data-field="n">Customers</th><th class="n" data-field="share_of_revenue_365">Revenue share</th><th class="n" data-field="pct_paying">Paying</th><th class="n" data-field="payer_churn_90d">90-day payer churn</th><th class="n" data-field="median_days_since_activity">Median days idle</th></tr></thead><tbody data-draw="seg-body"></tbody></table></div>
+</section>
+
+<section data-page="quality" id="quality" hidden>
+<div class="grid">
+<div class="card"><div class="lab">Raw layer score</div><div class="big" data-draw="dq-raw" data-source="dq_score" data-field="value" data-where="metric=raw_layer_score">—</div></div>
+<div class="card"><div class="lab">Warehouse score</div><div class="big" data-draw="dq-wh" data-source="dq_score" data-field="value" data-where="metric=warehouse_score">—</div></div>
+<div class="card"><div class="lab">Raw revenue removed</div><div class="big" data-draw="dq-rem">—</div></div>
+</div>
+<p class="note">The score is 100 minus the summed relative distortion that each defect class would cause in its most affected headline KPI if left uncorrected. It measures effect on KPIs, not the share of bad rows. It is an index built for this project, not a standard.</p>
+<div class="card"><h2 id="h-dq">Distortion if left uncorrected</h2><div class="chart rel" data-draw="ch-dq"></div></div>
+<div class="tw"><table data-source="dq_detection" data-row-key="defect" id="t-dqd"><thead><tr><th data-field="defect">Injected defect</th><th data-field="rule">Rule</th><th class="n" data-field="injected_keys">Injected</th><th class="n" data-field="true_positives">Found</th><th class="n" data-field="false_positives">False positives</th><th class="n" data-field="recall">Recall</th></tr></thead><tbody data-draw="dqd-body"></tbody></table></div>
+<p class="note">Defects were injected by the project's own generator, so full recall shows the rules match the defect log, not that they would catch unknown defects in real data.</p>
+</section>
+
+<details><summary>About this data</summary><p>Every figure comes from the KPI-X warehouse for Lumen, a fictional company, built from seeded synthetic data. Incidents such as the mobile conversion drop in June 2025 and the German and French payment outage in November 2025 were planted so the detectors and root-cause methods can be scored. Nothing here describes a real business.</p></details>
+</div>
+
+<p class="foot">All data is synthetic, generated for the fictional company Lumen. Source code and evaluation: <a href="https://github.com/priiii7/kpi-x">github.com/priiii7/kpi-x</a></p></div>
+<script src="runtime.js"></script><script src="app.js"></script><script>__kxStart();</script></body></html>
