@@ -1,0 +1,23 @@
+{
+ "n_questions": 46,
+ "intent_accuracy": 1.0,
+ "mode_accuracy": 1.0,
+ "fact_accuracy_on_checked": 1.0,
+ "template_answers_verified": 1.0,
+ "median_seconds": 0.0,
+ "p95_seconds": 7.075,
+ "numbers_checked_total": 330,
+ "corruption_detection": 0.893687707641196,
+ "benign_false_positive": 0.0,
+ "n_corruptions": 301,
+ "n_benign": 167,
+ "ablation": {
+  "rca_on_truth_identified": "8/8",
+  "rca_off_truth_identified": "2/8",
+  "why_answers_downgraded_to_weak_lead_by_tier2_gate": 2,
+  "unfaithful_rewrites_applied": 219,
+  "unfaithful_reaching_user_without_verifier": 219,
+  "unfaithful_reaching_user_with_verifier": 6
+ },
+ "refusals_with_sql": 0
+}

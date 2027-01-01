@@ -1,0 +1,8 @@
+kpi,dim,value_label,month,group,b_level,b_trend,b_vol,b_target,b_anom,B,status
+churn,country x segment,US|Enterprise,2025-04-01,A1_churn_us_enterprise,3.0,3.0,0.073,2.881,3.0,2.512,Critical
+churn,country x segment,US|Enterprise,2025-05-01,A1_churn_us_enterprise,1.473,1.407,0.0,1.756,0.87,1.263,Warning
+churn,country x segment,US|Enterprise,2025-06-01,A1_churn_us_enterprise,0.0,0.0,0.0,0.429,0.0,0.176,Healthy
+conversion_rate,channel,paid_social,2025-08-01,A3_conv_paid_social,2.622,1.462,0.236,3.0,1.904,2.154,Warning
+conversion_rate,channel,paid_social,2025-09-01,A3_conv_paid_social,1.52,0.916,0.073,2.598,1.017,1.586,Warning
+conversion_rate,device,mobile,2025-06-01,A2_conv_mobile,3.0,3.0,3.0,3.0,3.0,3.0,Critical
+conversion_rate,device,mobile,2025-07-01,A2_conv_mobile,1.843,2.19,0.456,3.0,1.135,2.041,Warning

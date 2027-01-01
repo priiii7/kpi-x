@@ -1,0 +1,4 @@
+held_out,auc_selected,auc_equal,auc_only_level,auc_only_trend,auc_only_vol,auc_only_target,auc_only_anom
+A1_churn_us_enterprise,0.7876,0.7428,0.7034,0.6859,0.3886,0.8401,0.6938
+A2_conv_mobile,0.9745,0.9691,0.9443,0.9474,0.9158,0.983,0.929
+A3_conv_paid_social,0.9368,0.9171,0.913,0.7867,0.661,0.9664,0.9029

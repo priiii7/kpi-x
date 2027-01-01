@@ -1,0 +1,102 @@
+// KPI-X Power BI measures. Model: see BUILD_GUIDE.md (star schema, fact_kpi_value is long format: one row per KPI x grain x period x slice).
+// Rule: ratio KPIs are never summed. Always read the stored value for the selected KPI and grain.
+
+Selected KPI Name = SELECTEDVALUE ( dim_kpi[display_name], "Revenue" )
+
+// Company-total value of the KPI chosen in the slicer, at the grain chosen on the page (Day or Month).
+KPI Value =
+VAR g = SELECTEDVALUE ( 'Grain'[Grain], "month" )
+RETURN
+    CALCULATE (
+        SUM ( fact_kpi_value[value] ),
+        fact_kpi_value[grain] = g,
+        fact_kpi_value[dim_name] = "total"
+    )
+
+// Value for a chosen slice (country, channel, device, segment, plan). Use with the slice slicer.
+KPI Value (Slice) =
+VAR g = SELECTEDVALUE ( 'Grain'[Grain], "month" )
+RETURN
+    CALCULATE ( SUM ( fact_kpi_value[value] ), fact_kpi_value[grain] = g )
+
+// Latest month that has a value for the selected KPI (ratio KPIs with maturation lag end earlier than December).
+Latest Month =
+CALCULATE (
+    MAX ( fact_kpi_value[period_start] ),
+    fact_kpi_value[grain] = "month",
+    fact_kpi_value[dim_name] = "total",
+    NOT ISBLANK ( fact_kpi_value[value] )
+)
+
+Latest Value =
+CALCULATE (
+    SUM ( fact_kpi_value[value] ),
+    fact_kpi_value[grain] = "month",
+    fact_kpi_value[dim_name] = "total",
+    fact_kpi_value[period_start] = [Latest Month]
+)
+
+Previous Value =
+CALCULATE (
+    SUM ( fact_kpi_value[value] ),
+    fact_kpi_value[grain] = "month",
+    fact_kpi_value[dim_name] = "total",
+    fact_kpi_value[period_start] = EDATE ( [Latest Month], -1 )
+)
+
+Year Ago Value =
+CALCULATE (
+    SUM ( fact_kpi_value[value] ),
+    fact_kpi_value[grain] = "month",
+    fact_kpi_value[dim_name] = "total",
+    fact_kpi_value[period_start] = EDATE ( [Latest Month], -12 )
+)
+
+MoM % = DIVIDE ( [Latest Value] - [Previous Value], [Previous Value] )
+YoY % = DIVIDE ( [Latest Value] - [Year Ago Value], [Year Ago Value] )
+
+// Good/bad colouring: +1 good, -1 bad, 0 flat. Uses the KPI's direction from dim_kpi.
+MoM Good Flag =
+VAR dir = SELECTEDVALUE ( dim_kpi[direction], "higher_is_better" )
+VAR m = [MoM %]
+RETURN
+    IF ( ABS ( m ) < 0.0005, 0, IF ( dir = "higher_is_better", SIGN ( m ), -SIGN ( m ) ) )
+
+// Ratio KPI rebuilt from additive parts, so a slice or date range is weighted correctly (e.g. conversion over a quarter).
+Ratio From Parts =
+DIVIDE (
+    CALCULATE ( SUM ( fact_kpi_value[numerator] ), fact_kpi_value[dim_name] = "total" ),
+    CALCULATE ( SUM ( fact_kpi_value[denominator] ), fact_kpi_value[dim_name] = "total" )
+)
+
+// Revenue shortcuts for cards
+Revenue (Month) =
+CALCULATE ( SUM ( fact_kpi_value[value] ), dim_kpi[kpi_name] = "revenue", fact_kpi_value[grain] = "month", fact_kpi_value[dim_name] = "total" )
+
+// Health page
+Health Score = AVERAGE ( fact_health[health] )
+KPIs Critical = CALCULATE ( COUNTROWS ( fact_health ), fact_health[status] = "Critical" )
+KPIs Warning  = CALCULATE ( COUNTROWS ( fact_health ), fact_health[status] = "Warning" )
+KPIs Healthy  = CALCULATE ( COUNTROWS ( fact_health ), fact_health[status] = "Healthy" )
+
+// Anomaly page
+Alerts = COUNTROWS ( fact_anomaly )
+Alerts Overlapping Planted Incident = CALCULATE ( COUNTROWS ( fact_anomaly ), fact_anomaly[true_event] = TRUE () )
+Alert Share Planted = DIVIDE ( [Alerts Overlapping Planted Incident], [Alerts] )
+
+// Experiments page
+Lift (pp) = AVERAGE ( fact_experiment[abs_lift] ) * 100
+CI Low (pp) = MIN ( fact_experiment[ci_low] ) * 100
+CI High (pp) = MAX ( fact_experiment[ci_high] ) * 100
+Experiments Shipped = CALCULATE ( COUNTROWS ( fact_experiment ), fact_experiment[decision] = "SHIP" )
+SRM Flags = CALCULATE ( COUNTROWS ( fact_experiment ), fact_experiment[srm_flag] = TRUE () )
+
+// Segments page
+Customers = SUM ( dim_segment[n] )
+Revenue Share = SUM ( dim_segment[share_of_revenue_365] )
+Customer Share = SUM ( dim_segment[share_of_customers] )
+
+// Data quality page
+DQ Distortion If Unfixed = SUM ( fact_dq_impact[distortion_if_unfixed] )
+DQ Residual Distortion = SUM ( fact_dq_impact[residual_distortion] )
+DQ Recall = DIVIDE ( SUM ( fact_dq_detection[true_positives] ), SUM ( fact_dq_detection[injected_keys] ) )

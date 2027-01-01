@@ -1,0 +1,12 @@
+check,value,expected,passed,note
+"row reconciliation: every raw row is loaded, quarantined or a removed duplicate (tables out of balance)",0.0,0.0,True,
+referential integrity transactions->customers (orphans),0.0,0.0,True,
+referential integrity transactions->subscriptions (orphans),0.0,0.0,True,
+referential integrity sessions->customers (orphans),0.0,0.0,True,
+referential integrity events->sessions (orphans),0.0,0.0,True,
+referential integrity events->customers (orphans),0.0,0.0,True,
+referential integrity subscriptions->customers (orphans),0.0,0.0,True,
+every customer has exactly one acquisition session (customers violating),0.0,0.0,True,
+signups identity: customers by signup date = converting acquisition visits by visit date (max daily difference),0.0,0.0,True,was 0.58% of a day's visits when the loader dropped invalid-duration sessions
+financial reconciliation: raw amount = loaded + quarantined + removed duplicates (difference in USD),2.0791194401681423e-06,0.0,True,"raw 57,527,668.83 = loaded 57,015,243.51 + removed 512,425.32"
+residual violations of FIXABLE rules in the warehouse (quarantine / dedupe / repair_null),0.0,0.0,True,

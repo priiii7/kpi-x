@@ -1,0 +1,1850 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "KPI-X: Explainable KPI Intelligence API",
+  "description": "What happened, why, what next, what to do. Numbers come from SQL/statistics/ML; the optional LLM only rewrites verified answers.",
+  "version": "1.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/kpis": {
+   "get": {
+    "summary": "Kpis",
+    "operationId": "kpis_kpis_get",
+    "parameters": [
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(headline|component)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/KPISummary"
+         },
+         "title": "Response Kpis Kpis Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/kpi/{name}": {
+   "get": {
+    "summary": "Kpi",
+    "operationId": "kpi_kpi__name__get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KPIDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/kpi/{name}/trend": {
+   "get": {
+    "summary": "Trend",
+    "operationId": "trend_kpi__name__trend_get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "grain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^(day|month)$",
+       "default": "month",
+       "title": "Grain"
+      }
+     },
+     {
+      "name": "start",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start"
+      }
+     },
+     {
+      "name": "end",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End"
+      }
+     },
+     {
+      "name": "dim",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dim"
+      }
+     },
+     {
+      "name": "value",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Value"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 5000,
+       "minimum": 1,
+       "default": 1000,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TrendResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/kpi/{name}/anomalies": {
+   "get": {
+    "summary": "Anomalies",
+    "operationId": "anomalies_kpi__name__anomalies_get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "dim",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dim"
+      }
+     },
+     {
+      "name": "value",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Value"
+      }
+     },
+     {
+      "name": "start",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start"
+      }
+     },
+     {
+      "name": "end",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnomalyResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/kpi/{name}/root-cause": {
+   "get": {
+    "summary": "Root Cause",
+    "operationId": "root_cause_kpi__name__root_cause_get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "base_start",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Base Start"
+      }
+     },
+     {
+      "name": "base_end",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Base End"
+      }
+     },
+     {
+      "name": "cur_start",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Cur Start"
+      }
+     },
+     {
+      "name": "cur_end",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Cur End"
+      }
+     },
+     {
+      "name": "grain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(day|month)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Grain"
+      }
+     },
+     {
+      "name": "dims",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dims"
+      }
+     },
+     {
+      "name": "top",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 10,
+       "minimum": 1,
+       "default": 3,
+       "title": "Top"
+      }
+     },
+     {
+      "name": "evidence",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": true,
+       "title": "Evidence"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RCAResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/forecast/{metric}": {
+   "get": {
+    "summary": "Forecast",
+    "operationId": "forecast_forecast__metric__get",
+    "parameters": [
+     {
+      "name": "metric",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Metric"
+      }
+     },
+     {
+      "name": "horizon",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 28,
+       "minimum": 1,
+       "default": 28,
+       "title": "Horizon"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForecastResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/experiments": {
+   "get": {
+    "summary": "Experiments",
+    "operationId": "experiments_experiments_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExperimentSummary"
+         },
+         "type": "array",
+         "title": "Response Experiments Experiments Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/experiments/{experiment_id}": {
+   "get": {
+    "summary": "Experiment",
+    "operationId": "experiment_experiments__experiment_id__get",
+    "parameters": [
+     {
+      "name": "experiment_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Experiment Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExperimentSummary"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/experiments/analyze": {
+   "post": {
+    "summary": "Analyze",
+    "operationId": "analyze_experiments_analyze_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnalyzeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyzeResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/segments": {
+   "get": {
+    "summary": "Segments",
+    "operationId": "segments_segments_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SegmentsResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/segments/customer/{customer_id}": {
+   "get": {
+    "summary": "Customer Segment",
+    "operationId": "customer_segment_segments_customer__customer_id__get",
+    "parameters": [
+     {
+      "name": "customer_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Customer Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ask": {
+   "post": {
+    "summary": "Ask",
+    "operationId": "ask_ask_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AskResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data-quality": {
+   "get": {
+    "summary": "Data Quality",
+    "description": "Phase 4 data-quality summary: impact-weighted score (raw layer vs warehouse), gates, per-defect detection precision/recall, reconciliation.",
+    "operationId": "data_quality_data_quality_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AnalyzeRequest": {
+    "properties": {
+     "control_conversions": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Control Conversions"
+     },
+     "control_users": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Control Users"
+     },
+     "treatment_conversions": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Treatment Conversions"
+     },
+     "treatment_users": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Treatment Users"
+     },
+     "alpha": {
+      "type": "number",
+      "exclusiveMaximum": 0.5,
+      "exclusiveMinimum": 0.0,
+      "title": "Alpha",
+      "default": 0.05
+     },
+     "power": {
+      "type": "number",
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.5,
+      "title": "Power",
+      "default": 0.8
+     },
+     "planned_split": {
+      "type": "number",
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Planned Split",
+      "default": 0.5
+     },
+     "practical_threshold": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMaximum": 1.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Practical Threshold",
+      "description": "smallest absolute lift worth shipping (e.g. 0.01 = 1pp); required for a ship recommendation"
+     }
+    },
+    "type": "object",
+    "required": [
+     "control_conversions",
+     "control_users",
+     "treatment_conversions",
+     "treatment_users"
+    ],
+    "title": "AnalyzeRequest"
+   },
+   "AnalyzeResponse": {
+    "properties": {
+     "analysis": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Analysis"
+     },
+     "decision": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decision"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "analysis",
+     "decision",
+     "reason",
+     "notes"
+    ],
+    "title": "AnalyzeResponse"
+   },
+   "AnomalyEvent": {
+    "properties": {
+     "start": {
+      "type": "string",
+      "title": "Start"
+     },
+     "end": {
+      "type": "string",
+      "title": "End"
+     },
+     "expected": {
+      "type": "number",
+      "title": "Expected"
+     },
+     "actual": {
+      "type": "number",
+      "title": "Actual"
+     },
+     "deviation_pct": {
+      "type": "number",
+      "title": "Deviation Pct"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "Warning",
+       "Critical"
+      ],
+      "title": "Severity"
+     },
+     "peak_score": {
+      "type": "number",
+      "title": "Peak Score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "start",
+     "end",
+     "expected",
+     "actual",
+     "deviation_pct",
+     "severity",
+     "peak_score"
+    ],
+    "title": "AnomalyEvent"
+   },
+   "AnomalyResponse": {
+    "properties": {
+     "kpi": {
+      "type": "string",
+      "title": "Kpi"
+     },
+     "slice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slice"
+     },
+     "policy": {
+      "type": "string",
+      "title": "Policy"
+     },
+     "thresholds": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Thresholds"
+     },
+     "events": {
+      "items": {
+       "$ref": "#/components/schemas/AnomalyEvent"
+      },
+      "type": "array",
+      "title": "Events"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kpi",
+     "slice",
+     "policy",
+     "thresholds",
+     "events"
+    ],
+    "title": "AnomalyResponse"
+   },
+   "AskRequest": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Question"
+     },
+     "use_llm": {
+      "type": "boolean",
+      "title": "Use Llm",
+      "description": "rewrite the verified draft with an LLM (needs ANTHROPIC_API_KEY); output is re-verified",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "AskRequest"
+   },
+   "AskResponse": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "intent": {
+      "type": "string",
+      "title": "Intent"
+     },
+     "answer": {
+      "type": "string",
+      "title": "Answer"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "template",
+       "llm_verified",
+       "template_fallback",
+       "clarification",
+       "refusal",
+       "error"
+      ],
+      "title": "Mode"
+     },
+     "as_of": {
+      "type": "string",
+      "title": "As Of"
+     },
+     "parsed": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Parsed"
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Assumptions"
+     },
+     "sources": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "evidence": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Evidence"
+     },
+     "sql": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Sql"
+     },
+     "verification": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Verification"
+     },
+     "clarification": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Clarification"
+     },
+     "llm": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Llm"
+     },
+     "elapsed_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Elapsed S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question",
+     "intent",
+     "answer",
+     "mode",
+     "as_of",
+     "parsed",
+     "assumptions",
+     "sources",
+     "evidence",
+     "sql",
+     "verification",
+     "clarification",
+     "llm"
+    ],
+    "title": "AskResponse"
+   },
+   "ExperimentSummary": {
+    "properties": {
+     "experiment_id": {
+      "type": "integer",
+      "title": "Experiment Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "metric": {
+      "type": "string",
+      "title": "Metric"
+     },
+     "n_control": {
+      "type": "integer",
+      "title": "N Control"
+     },
+     "n_treatment": {
+      "type": "integer",
+      "title": "N Treatment"
+     },
+     "rate_control": {
+      "type": "number",
+      "title": "Rate Control"
+     },
+     "rate_treatment": {
+      "type": "number",
+      "title": "Rate Treatment"
+     },
+     "abs_lift": {
+      "type": "number",
+      "title": "Abs Lift"
+     },
+     "ci_low": {
+      "type": "number",
+      "title": "Ci Low"
+     },
+     "ci_high": {
+      "type": "number",
+      "title": "Ci High"
+     },
+     "p_value": {
+      "type": "number",
+      "title": "P Value"
+     },
+     "srm_flag": {
+      "type": "boolean",
+      "title": "Srm Flag"
+     },
+     "decision": {
+      "type": "string",
+      "title": "Decision"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "experiment_id",
+     "name",
+     "metric",
+     "n_control",
+     "n_treatment",
+     "rate_control",
+     "rate_treatment",
+     "abs_lift",
+     "ci_low",
+     "ci_high",
+     "p_value",
+     "srm_flag",
+     "decision",
+     "reason"
+    ],
+    "title": "ExperimentSummary"
+   },
+   "ForecastPoint": {
+    "properties": {
+     "date": {
+      "type": "string",
+      "title": "Date"
+     },
+     "forecast": {
+      "type": "number",
+      "title": "Forecast"
+     },
+     "lo80": {
+      "type": "number",
+      "title": "Lo80"
+     },
+     "hi80": {
+      "type": "number",
+      "title": "Hi80"
+     }
+    },
+    "type": "object",
+    "required": [
+     "date",
+     "forecast",
+     "lo80",
+     "hi80"
+    ],
+    "title": "ForecastPoint"
+   },
+   "ForecastResponse": {
+    "properties": {
+     "metric": {
+      "type": "string",
+      "title": "Metric"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "horizon_days": {
+      "type": "integer",
+      "title": "Horizon Days"
+     },
+     "total": {
+      "type": "number",
+      "title": "Total"
+     },
+     "mean_daily": {
+      "type": "number",
+      "title": "Mean Daily"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/ForecastPoint"
+      },
+      "type": "array",
+      "title": "Points"
+     },
+     "validation": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Validation"
+     },
+     "caveats": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Caveats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "metric",
+     "model",
+     "horizon_days",
+     "total",
+     "mean_daily",
+     "points",
+     "validation",
+     "caveats"
+    ],
+    "title": "ForecastResponse"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HealthInfo": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "month": {
+      "type": "string",
+      "title": "Month"
+     },
+     "main_drivers": {
+      "type": "string",
+      "title": "Main Drivers"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "score",
+     "month",
+     "main_drivers",
+     "explanation"
+    ],
+    "title": "HealthInfo"
+   },
+   "KPIDetail": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "display_name": {
+      "type": "string",
+      "title": "Display Name"
+     },
+     "business_meaning": {
+      "type": "string",
+      "title": "Business Meaning"
+     },
+     "formula": {
+      "type": "string",
+      "title": "Formula"
+     },
+     "unit": {
+      "type": "string",
+      "title": "Unit"
+     },
+     "grain": {
+      "type": "string",
+      "title": "Grain"
+     },
+     "dimensions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Dimensions"
+     },
+     "interpretation": {
+      "type": "string",
+      "title": "Interpretation"
+     },
+     "caveats": {
+      "type": "string",
+      "title": "Caveats"
+     },
+     "direction": {
+      "type": "string",
+      "title": "Direction"
+     },
+     "latest_period": {
+      "type": "string",
+      "title": "Latest Period"
+     },
+     "latest_value": {
+      "type": "number",
+      "title": "Latest Value"
+     },
+     "previous_value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Previous Value"
+     },
+     "yoy_value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yoy Value"
+     },
+     "health": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/HealthInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "sql": {
+      "type": "string",
+      "title": "Sql",
+      "description": "engine-generated SQL for the total series (validated, read-only)"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "display_name",
+     "business_meaning",
+     "formula",
+     "unit",
+     "grain",
+     "dimensions",
+     "interpretation",
+     "caveats",
+     "direction",
+     "latest_period",
+     "latest_value",
+     "previous_value",
+     "yoy_value",
+     "health",
+     "sql"
+    ],
+    "title": "KPIDetail"
+   },
+   "KPISummary": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "display_name": {
+      "type": "string",
+      "title": "Display Name"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "headline",
+       "component"
+      ],
+      "title": "Category"
+     },
+     "unit": {
+      "type": "string",
+      "title": "Unit"
+     },
+     "grains": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Grains"
+     },
+     "dimensions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Dimensions"
+     },
+     "direction": {
+      "type": "string",
+      "title": "Direction"
+     },
+     "health_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Health Status"
+     },
+     "health_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Health Score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "display_name",
+     "category",
+     "unit",
+     "grains",
+     "dimensions",
+     "direction"
+    ],
+    "title": "KPISummary"
+   },
+   "RCADimension": {
+    "properties": {
+     "dimension": {
+      "type": "string",
+      "title": "Dimension"
+     },
+     "concentration": {
+      "type": "number",
+      "title": "Concentration"
+     },
+     "null_q95": {
+      "type": "number",
+      "title": "Null Q95"
+     },
+     "p_empirical": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P Empirical"
+     },
+     "concentrated": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Concentrated"
+     },
+     "top": {
+      "items": {
+       "$ref": "#/components/schemas/RCASlice"
+      },
+      "type": "array",
+      "title": "Top"
+     }
+    },
+    "type": "object",
+    "required": [
+     "dimension",
+     "concentration",
+     "null_q95",
+     "p_empirical",
+     "concentrated",
+     "top"
+    ],
+    "title": "RCADimension"
+   },
+   "RCAResponse": {
+    "properties": {
+     "kpi": {
+      "type": "string",
+      "title": "Kpi"
+     },
+     "grain": {
+      "type": "string",
+      "title": "Grain"
+     },
+     "base": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Base"
+     },
+     "cur": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Cur"
+     },
+     "total": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Total"
+     },
+     "dimensions": {
+      "items": {
+       "$ref": "#/components/schemas/RCADimension"
+      },
+      "type": "array",
+      "title": "Dimensions"
+     },
+     "evidence": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidence"
+     },
+     "tiers": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Tiers",
+      "description": "what each evidence tier does and does not establish"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kpi",
+     "grain",
+     "base",
+     "cur",
+     "total",
+     "dimensions",
+     "tiers"
+    ],
+    "title": "RCAResponse"
+   },
+   "RCASlice": {
+    "properties": {
+     "slice": {
+      "type": "string",
+      "title": "Slice"
+     },
+     "contribution": {
+      "type": "number",
+      "title": "Contribution"
+     },
+     "contribution_rel_pct": {
+      "type": "number",
+      "title": "Contribution Rel Pct"
+     },
+     "share_of_change": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Share Of Change"
+     },
+     "rate_effect": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rate Effect"
+     },
+     "mix_effect": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mix Effect"
+     },
+     "base_value": {
+      "type": "number",
+      "title": "Base Value"
+     },
+     "cur_value": {
+      "type": "number",
+      "title": "Cur Value"
+     }
+    },
+    "type": "object",
+    "required": [
+     "slice",
+     "contribution",
+     "contribution_rel_pct",
+     "share_of_change",
+     "rate_effect",
+     "mix_effect",
+     "base_value",
+     "cur_value"
+    ],
+    "title": "RCASlice"
+   },
+   "SegmentsResponse": {
+    "properties": {
+     "snapshot": {
+      "type": "string",
+      "title": "Snapshot"
+     },
+     "k": {
+      "type": "integer",
+      "title": "K"
+     },
+     "segments": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Segments"
+     },
+     "high_risk_overlay": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "High Risk Overlay"
+     },
+     "caveats": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Caveats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "snapshot",
+     "k",
+     "segments",
+     "high_risk_overlay",
+     "caveats"
+    ],
+    "title": "SegmentsResponse"
+   },
+   "TrendPoint": {
+    "properties": {
+     "period_start": {
+      "type": "string",
+      "title": "Period Start"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "numerator": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Numerator"
+     },
+     "denominator": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Denominator"
+     }
+    },
+    "type": "object",
+    "required": [
+     "period_start",
+     "value",
+     "numerator",
+     "denominator"
+    ],
+    "title": "TrendPoint"
+   },
+   "TrendResponse": {
+    "properties": {
+     "kpi": {
+      "type": "string",
+      "title": "Kpi"
+     },
+     "grain": {
+      "type": "string",
+      "title": "Grain"
+     },
+     "slice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slice"
+     },
+     "n_points": {
+      "type": "integer",
+      "title": "N Points"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/TrendPoint"
+      },
+      "type": "array",
+      "title": "Points"
+     },
+     "sql": {
+      "type": "string",
+      "title": "Sql"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kpi",
+     "grain",
+     "slice",
+     "n_points",
+     "points",
+     "sql"
+    ],
+    "title": "TrendResponse"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

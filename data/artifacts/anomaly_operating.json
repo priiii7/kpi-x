@@ -1,0 +1,17 @@
+{
+ "warning": 2.4867942172442072,
+ "critical": 2.860357686159403,
+ "rule": "Critical alerts immediately; Warning needs 2 consecutive days",
+ "series": [
+  "revenue_total",
+  "revenue_DE",
+  "revenue_FR",
+  "revenue_US",
+  "conversion_total",
+  "conversion_mobile",
+  "conversion_desktop",
+  "visits_total",
+  "visits_paid_social",
+  "dau_total"
+ ]
+}

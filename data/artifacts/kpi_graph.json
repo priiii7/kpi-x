@@ -1,0 +1,308 @@
+{
+ "iv_e1_only": {
+  "n": 4630,
+  "experiments": [
+   1
+  ],
+  "first_stage_pp": 4.387230498004903,
+  "first_stage_F": 9.18668665145897,
+  "reduced_form_pp": 1.4442231819111406,
+  "iv_effect_pp_paid_per_activation": 32.91878971410102,
+  "ci_low_pp": -7.887085133850934,
+  "ci_high_pp": 92.5619196267678,
+  "bootstrap_n": 1000,
+  "naive_pp": 15.810714170963985
+ },
+ "nodes": [
+  {
+   "kpi": "visits",
+   "stage": 0,
+   "label": "Traffic"
+  },
+  {
+   "kpi": "marketing_spend",
+   "stage": 0,
+   "label": "Marketing spend"
+  },
+  {
+   "kpi": "conversion_rate",
+   "stage": 1,
+   "label": "Visit->signup conv."
+  },
+  {
+   "kpi": "customer_acquisition",
+   "stage": 1,
+   "label": "Signups"
+  },
+  {
+   "kpi": "activation_rate",
+   "stage": 2,
+   "label": "Activation"
+  },
+  {
+   "kpi": "retention",
+   "stage": 3,
+   "label": "D30 retention"
+  },
+  {
+   "kpi": "feature_adoption",
+   "stage": 4,
+   "label": "Feature adoption"
+  },
+  {
+   "kpi": "mau",
+   "stage": 4,
+   "label": "MAU"
+  },
+  {
+   "kpi": "paid_conversion_rate",
+   "stage": 3,
+   "label": "Signup->paid conv."
+  },
+  {
+   "kpi": "churn",
+   "stage": 5,
+   "label": "Logo churn"
+  },
+  {
+   "kpi": "mrr_churn",
+   "stage": 5,
+   "label": "MRR churn"
+  },
+  {
+   "kpi": "arpu",
+   "stage": 6,
+   "label": "ARPU"
+  },
+  {
+   "kpi": "revenue",
+   "stage": 6,
+   "label": "Revenue"
+  },
+  {
+   "kpi": "gross_margin",
+   "stage": 6,
+   "label": "Gross margin"
+  },
+  {
+   "kpi": "ltv",
+   "stage": 7,
+   "label": "LTV"
+  },
+  {
+   "kpi": "cac",
+   "stage": 7,
+   "label": "CAC"
+  },
+  {
+   "kpi": "marketing_roi",
+   "stage": 7,
+   "label": "Marketing ROI"
+  }
+ ],
+ "edges": [
+  {
+   "parent": "visits",
+   "child": "customer_acquisition",
+   "relation_type": "identity",
+   "rationale": "signups = visits x conversion_rate",
+   "evidence": "verified on real data: max relative error 1.7e-16"
+  },
+  {
+   "parent": "conversion_rate",
+   "child": "customer_acquisition",
+   "relation_type": "identity",
+   "rationale": "signups = visits x conversion_rate",
+   "evidence": "verified on real data: max relative error 1.7e-16"
+  },
+  {
+   "parent": "customer_acquisition",
+   "child": "paid_conversion_rate",
+   "relation_type": "identity",
+   "rationale": "new payers = signups x paid_conversion_rate (same signup cohort)",
+   "evidence": "verified on real data: max relative error 1.8e-16"
+  },
+  {
+   "parent": "revenue",
+   "child": "arpu",
+   "relation_type": "identity",
+   "rationale": "ARPU = revenue / MAU",
+   "evidence": "verified on real data: max relative error 0.0e+00"
+  },
+  {
+   "parent": "mau",
+   "child": "arpu",
+   "relation_type": "identity",
+   "rationale": "ARPU = revenue / MAU",
+   "evidence": "verified on real data: max relative error 0.0e+00"
+  },
+  {
+   "parent": "marketing_spend",
+   "child": "cac",
+   "relation_type": "identity",
+   "rationale": "CAC = spend / new paying customers (paid channels)",
+   "evidence": "verified on real data: max relative error 0.0e+00"
+  },
+  {
+   "parent": "marketing_spend",
+   "child": "marketing_roi",
+   "relation_type": "identity",
+   "rationale": "ROI = (90d cohort revenue - spend) / spend",
+   "evidence": "verified on real data: max relative error 3.9e-16"
+  },
+  {
+   "parent": "churn",
+   "child": "ltv",
+   "relation_type": "identity",
+   "rationale": "LTV = avg MRR x gross margin / churn",
+   "evidence": "verified on real data: max relative error 0.0e+00"
+  },
+  {
+   "parent": "gross_margin",
+   "child": "ltv",
+   "relation_type": "identity",
+   "rationale": "LTV = avg MRR x gross margin / churn",
+   "evidence": "verified on real data: max relative error 0.0e+00"
+  },
+  {
+   "parent": "activation_rate",
+   "child": "paid_conversion_rate",
+   "relation_type": "observational",
+   "rationale": "randomised activation experiments (E1, E4, E6) as instruments",
+   "evidence": "randomised IV attempted but INCONCLUSIVE: first-stage F=0.2 (pooled E1/E4/E6) and 9.2 (E1 alone); IV estimate +39pp with CI [-523, +794]. Experiments are too small/weak to identify this edge. | weekly log-change r=+0.41 (95% block-bootstrap CI +0.17, +0.59), n=96"
+  },
+  {
+   "parent": "marketing_spend",
+   "child": "visits",
+   "relation_type": "observational",
+   "rationale": "paid clicks are bought: spend moves paid visits (weekly log changes)",
+   "evidence": "weekly log-change r=+0.94 (95% block-bootstrap CI +0.81, +0.97), n=97"
+  },
+  {
+   "parent": "activation_rate",
+   "child": "retention",
+   "relation_type": "observational",
+   "rationale": "same-signup-cohort association; engaged users do both (confounded by engagement)",
+   "evidence": "weekly log-change r=+0.33 (95% block-bootstrap CI +0.16, +0.49), n=96"
+  },
+  {
+   "parent": "visits",
+   "child": "conversion_rate",
+   "relation_type": "observational",
+   "rationale": "traffic-mix effect: low-intent traffic dilutes blended conversion",
+   "evidence": "weekly log-change r=-0.02 (95% block-bootstrap CI -0.27, +0.11), n=97"
+  },
+  {
+   "parent": "retention",
+   "child": "churn",
+   "relation_type": "hypothesised",
+   "rationale": "early engagement should predict later subscription survival (not testable here: cohorts differ)"
+  },
+  {
+   "parent": "feature_adoption",
+   "child": "retention",
+   "relation_type": "hypothesised",
+   "rationale": "adoption and retention share a hidden cause (engagement): see feature_impact.py for the causal estimate"
+  },
+  {
+   "parent": "paid_conversion_rate",
+   "child": "revenue",
+   "relation_type": "hypothesised",
+   "rationale": "more payers -> more revenue, with a lag and plan-mix dependence"
+  },
+  {
+   "parent": "churn",
+   "child": "revenue",
+   "relation_type": "hypothesised",
+   "rationale": "lost subscriptions reduce recurring revenue (MRR churn is the dollar-weighted version)"
+  },
+  {
+   "parent": "mrr_churn",
+   "child": "revenue",
+   "relation_type": "hypothesised",
+   "rationale": "lost MRR reduces recurring revenue"
+  }
+ ],
+ "identity_checks": {
+  "signups = visits x conversion_rate (daily)": 1.6817579544617755e-16,
+  "payers = signups x paid_conversion_rate (daily cohort)": 1.7763568394002506e-16,
+  "ARPU = revenue / MAU (monthly)": 0.0,
+  "CAC = spend / new payers (monthly)": 0.0,
+  "LTV = avg MRR x GM / churn (monthly)": 0.0,
+  "ROI = (cohort revenue - spend) / spend (monthly)": 3.8688930135441796e-16
+ },
+ "iv": {
+  "n": 22324,
+  "experiments": [
+   1,
+   4,
+   6
+  ],
+  "first_stage_pp": 0.3126790834179857,
+  "first_stage_F": 0.2314073068722305,
+  "reduced_form_pp": 0.1226463184892847,
+  "iv_effect_pp_paid_per_activation": 39.22434374202528,
+  "ci_low_pp": -523.026948271421,
+  "ci_high_pp": 794.2315732896315,
+  "bootstrap_n": 1000,
+  "naive_pp": 14.737566249282471
+ },
+ "observational": [
+  {
+   "edge": "marketing_spend -> visits (paid channels)",
+   "lag_weeks": 0,
+   "pearson_r": 0.9392526728465367,
+   "ci_low": 0.8147240634680193,
+   "ci_high": 0.9739224838070152,
+   "n_weeks": 97
+  },
+  {
+   "edge": "visits -> conversion_rate",
+   "lag_weeks": 0,
+   "pearson_r": -0.019476260161706758,
+   "ci_low": -0.2747119823671323,
+   "ci_high": 0.10872984970750624,
+   "n_weeks": 97
+  },
+  {
+   "edge": "activation_rate -> paid_conversion_rate",
+   "lag_weeks": 0,
+   "pearson_r": 0.41312416102733823,
+   "ci_low": 0.17261139830458663,
+   "ci_high": 0.5873997655291427,
+   "n_weeks": 96
+  },
+  {
+   "edge": "activation_rate -> retention",
+   "lag_weeks": 0,
+   "pearson_r": 0.3318865221300711,
+   "ci_low": 0.1583304225644354,
+   "ci_high": 0.4928617490549694,
+   "n_weeks": 96
+  }
+ ],
+ "a3_chain": {
+  "visits_pct": 55.899389916750074,
+  "signups_pct": 38.42480027787427,
+  "payers_pct": 46.20573355817874,
+  "conversion_rate_pct": -11.208889045818083,
+  "paid_conversion_pct": 5.621054366475531,
+  "ln_visits": 0.4440406767693941,
+  "ln_conversion": -0.11888364286781403,
+  "ln_paid_conversion": 0.05468754388123621,
+  "ln_payers": 0.37984457778281633,
+  "ceteris_paribus_payers_pct": 55.899389916750074
+ },
+ "a2_chain": {
+  "visits_pct": 19.8728247146555,
+  "signups_pct": 0.22191981576469288,
+  "payers_pct": 4.814074370251897,
+  "conversion_rate_pct": -16.393127421221365,
+  "paid_conversion_pct": 4.581986219111389,
+  "ln_visits": 0.1812612007706191,
+  "ln_conversion": -0.17904446139619082,
+  "ln_paid_conversion": 0.04480113493339779,
+  "ln_payers": 0.04701787430782613,
+  "ceteris_paribus_payers_pct": 19.8728247146555
+ }
+}

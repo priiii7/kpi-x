@@ -1,0 +1,10 @@
+{
+ "mean_engagement_by_smart_search_exposure": {
+  "false": 0.633,
+  "true": 0.693
+ },
+ "mean_engagement_by_ai_summary_exposure": {
+  "false": 0.638,
+  "true": 0.696
+ }
+}

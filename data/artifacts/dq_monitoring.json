@@ -1,0 +1,162 @@
+{
+ "summary": {
+  "sessions: invalid duration": {
+   "days": 731,
+   "p_bar": 0.000306076487513291,
+   "alarm_days": 2,
+   "alarm_rate": 0.0027359781121751026,
+   "nominal_alarm_rate": 0.0013498980316300933,
+   "dispersion_phi": 1.0304246964181991,
+   "median_daily_n": 16491.0,
+   "min_extra_rate_for_80pct_power": 0.001
+  },
+  "events: orphan customer": {
+   "days": 732,
+   "p_bar": 0.00010384392624393511,
+   "alarm_days": 1,
+   "alarm_rate": 0.001366120218579235,
+   "nominal_alarm_rate": 0.0013498980316300933,
+   "dispersion_phi": 1.0087949716142972,
+   "median_daily_n": 13788.5,
+   "min_extra_rate_for_80pct_power": 0.001
+  },
+  "transactions: negative or outlier amount": {
+   "days": 730,
+   "p_bar": 0.0002635502477372329,
+   "alarm_days": 0,
+   "alarm_rate": 0.0,
+   "nominal_alarm_rate": 0.0013498980316300933,
+   "dispersion_phi": 0.9879415912536874,
+   "median_daily_n": 347.5,
+   "min_extra_rate_for_80pct_power": 0.02
+  }
+ },
+ "power": [
+  {
+   "feed": "sessions: invalid duration",
+   "extra_defect_rate": 0.0005,
+   "detection_probability": 0.4591465278368751,
+   "median_daily_n": 16491
+  },
+  {
+   "feed": "sessions: invalid duration",
+   "extra_defect_rate": 0.001,
+   "detection_probability": 0.9658717871043395,
+   "median_daily_n": 16491
+  },
+  {
+   "feed": "sessions: invalid duration",
+   "extra_defect_rate": 0.0025,
+   "detection_probability": 0.9999999923791631,
+   "median_daily_n": 16491
+  },
+  {
+   "feed": "sessions: invalid duration",
+   "extra_defect_rate": 0.005,
+   "detection_probability": 1.0,
+   "median_daily_n": 16491
+  },
+  {
+   "feed": "sessions: invalid duration",
+   "extra_defect_rate": 0.01,
+   "detection_probability": 1.0,
+   "median_daily_n": 16491
+  },
+  {
+   "feed": "sessions: invalid duration",
+   "extra_defect_rate": 0.02,
+   "detection_probability": 1.0,
+   "median_daily_n": 16491
+  },
+  {
+   "feed": "sessions: invalid duration",
+   "extra_defect_rate": 0.05,
+   "detection_probability": 1.0,
+   "median_daily_n": 16491
+  },
+  {
+   "feed": "events: orphan customer",
+   "extra_defect_rate": 0.0005,
+   "detection_probability": 0.7248588444552714,
+   "median_daily_n": 13788
+  },
+  {
+   "feed": "events: orphan customer",
+   "extra_defect_rate": 0.001,
+   "detection_probability": 0.9933860067054254,
+   "median_daily_n": 13788
+  },
+  {
+   "feed": "events: orphan customer",
+   "extra_defect_rate": 0.0025,
+   "detection_probability": 0.9999999991211074,
+   "median_daily_n": 13788
+  },
+  {
+   "feed": "events: orphan customer",
+   "extra_defect_rate": 0.005,
+   "detection_probability": 1.0,
+   "median_daily_n": 13788
+  },
+  {
+   "feed": "events: orphan customer",
+   "extra_defect_rate": 0.01,
+   "detection_probability": 1.0,
+   "median_daily_n": 13788
+  },
+  {
+   "feed": "events: orphan customer",
+   "extra_defect_rate": 0.02,
+   "detection_probability": 1.0,
+   "median_daily_n": 13788
+  },
+  {
+   "feed": "events: orphan customer",
+   "extra_defect_rate": 0.05,
+   "detection_probability": 1.0,
+   "median_daily_n": 13788
+  },
+  {
+   "feed": "transactions: negative or outlier amount",
+   "extra_defect_rate": 0.0005,
+   "detection_probability": 0.0025268325772014127,
+   "median_daily_n": 347
+  },
+  {
+   "feed": "transactions: negative or outlier amount",
+   "extra_defect_rate": 0.001,
+   "detection_probability": 0.010087404694231188,
+   "median_daily_n": 347
+  },
+  {
+   "feed": "transactions: negative or outlier amount",
+   "extra_defect_rate": 0.0025,
+   "detection_probability": 0.07265394785607822,
+   "median_daily_n": 347
+  },
+  {
+   "feed": "transactions: negative or outlier amount",
+   "extra_defect_rate": 0.005,
+   "detection_probability": 0.2763484241913025,
+   "median_daily_n": 347
+  },
+  {
+   "feed": "transactions: negative or outlier amount",
+   "extra_defect_rate": 0.01,
+   "detection_probability": 0.6918196930418098,
+   "median_daily_n": 347
+  },
+  {
+   "feed": "transactions: negative or outlier amount",
+   "extra_defect_rate": 0.02,
+   "detection_probability": 0.9721671994850152,
+   "median_daily_n": 347
+  },
+  {
+   "feed": "transactions: negative or outlier amount",
+   "extra_defect_rate": 0.05,
+   "detection_probability": 0.9999968282883857,
+   "median_daily_n": 347
+  }
+ ]
+}

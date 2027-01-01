@@ -1,0 +1,17 @@
+numpy
+pandas
+pyarrow
+duckdb
+scipy
+scikit-learn
+statsmodels
+lightgbm
+prophet
+shap
+networkx
+matplotlib
+tabulate
+fastapi
+uvicorn
+httpx
+pydantic

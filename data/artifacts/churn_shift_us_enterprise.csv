@@ -1,0 +1,3 @@
+period,n_us_ent,observed_rate,others_rate,model_mean_pred_us_ent
+train (includes Q2 shock),331,0.0846,0.1005,
+test,166,0.0301,0.0969,0.052

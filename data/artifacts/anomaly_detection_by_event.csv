@@ -1,0 +1,11 @@
+series,event,detected,delay_days,peak_unified
+revenue_total,A4,False,,2.16
+revenue_DE,A4,True,0.0,4.82
+revenue_FR,A4,True,1.0,4.29
+conversion_total,A2,True,0.0,4.95
+conversion_total,A3,False,,1.63
+conversion_mobile,A2,True,0.0,7.8
+conversion_mobile,A3,False,,1.92
+conversion_desktop,A3,False,,2.53
+visits_total,A3,True,0.0,3.21
+visits_paid_social,A3,True,0.0,7.29

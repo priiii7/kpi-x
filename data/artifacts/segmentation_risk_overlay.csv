@@ -1,0 +1,2 @@
+group,n,observed_churn_90d,base_churn_90d,lift,mrr_in_group,expected_mrr_lost,share_of_all_churned_mrr
+top-decile predicted churn risk (payers),1195,0.1983,0.096,2.0664,100224.38,15222.02,0.0968

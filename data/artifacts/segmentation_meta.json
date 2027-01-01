@@ -1,0 +1,1 @@
+{"snapshot": "2025-09-30", "k": 5, "rule": "two-stage: dormant rule + kmeans on active; highest silhouette among k=4..8 with stability ARI >= 0.90", "ari_kmeans_vs_rfm": 0.8265024419418069}

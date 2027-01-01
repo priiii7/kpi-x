@@ -1,0 +1,6 @@
+method,top_k_hit_rate,mean_reciprocal_rank,median_worst_rank,cases
+correlation,0.375,0.482,4.5,8
+full,0.75,0.844,1.0,8
+pct_change,0.625,0.76,1.5,8
+rate_only,0.667,0.792,1.0,6
+size,0.25,0.487,2.0,8

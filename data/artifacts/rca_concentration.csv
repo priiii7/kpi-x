@@ -1,0 +1,9 @@
+case,concentration,null_q95,concentrated,p_empirical,heldout_false_claim_rate,n_heldout
+A1 MRR churn (US x Enterprise),0.3727,0.3065,True,0.0099,0.0,100
+A1 logo churn (US x Enterprise),0.1395,0.1766,False,0.4851,0.0,100
+A2 conversion (mobile),0.9649,0.753,True,0.0099,0.05,100
+A3 conversion (paid_social),0.7618,0.4517,True,0.0099,0.05,100
+A3 conversion (campaign),0.3633,0.205,True,0.0099,0.05,100
+A3 visits (paid_social),0.4828,0.3623,True,0.0198,0.1,100
+A3 CAC (paid_social),0.7774,0.5839,True,0.0099,0.0,100
+"A4 revenue (DE, FR)",0.2954,0.4825,False,0.5248,0.09,100

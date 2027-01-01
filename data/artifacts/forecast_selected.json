@@ -1,0 +1,14 @@
+{
+ "selected": {
+  "conversion": "sarimax",
+  "dau": "sarimax",
+  "retention": "naive",
+  "revenue": "ma28"
+ },
+ "interval80_coverage": {
+  "conversion": 0.7500000000000001,
+  "dau": 0.6904761904761905,
+  "retention": 0.8176691729323308,
+  "revenue": 0.7261904761904763
+ }
+}

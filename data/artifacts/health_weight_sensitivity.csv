@@ -1,0 +1,6 @@
+component,prior_mean,top5pct_mean_weight,top5pct_sd,final_weight,auc_if_only_this
+level,0.2,0.1057,0.0827,0.15,0.8321
+trend,0.2,0.0677,0.0517,0.13,0.7894
+vol,0.2,0.093,0.0721,0.15,0.617
+target,0.2,0.6113,0.0848,0.41,0.917
+anom,0.2,0.1224,0.0941,0.16,0.8207

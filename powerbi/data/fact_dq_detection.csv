@@ -1,0 +1,14 @@
+defect,rule,injected_keys,detected_keys,true_positives,false_positives,false_negatives,precision,recall
+events_duplicate,DUP_EVENTS,5318,5318,5318,0,0,1.0,1.0
+transactions_duplicate,DUP_TRANSACTIONS,265,265,265,0,0,1.0,1.0
+customers_duplicate,DUP_CUSTOMERS,149,149,149,0,0,1.0,1.0
+sessions_negative_duration,SESSION_DURATION_NONPOSITIVE,2301,2301,2301,0,0,1.0,1.0
+sessions_impossible_duration,SESSION_DURATION_IMPOSSIBLE,1185,1185,1185,0,0,1.0,1.0
+transactions_negative_amount,TXN_AMOUNT_NONPOSITIVE,50,50,50,0,0,1.0,1.0
+transactions_epoch_date,TXN_DATE_BEFORE_WINDOW,57,57,57,0,0,1.0,1.0
+transactions_future_date,TXN_DATE_AFTER_WINDOW,54,54,54,0,0,1.0,1.0
+transactions_100x_outlier,TXN_AMOUNT_OUTLIER_VS_PRICE,20,20,20,0,0,1.0,1.0
+events_orphan_customer,EVENT_ORPHAN_CUSTOMER,1105,1105,1105,0,0,1.0,1.0
+marketing_spend_null_impressions,SPEND_IMPRESSIONS_MISSING,49,49,49,0,0,1.0,1.0
+sessions_null_region,SESSION_REGION_MISSING,34361,34361,34361,0,0,1.0,1.0
+sessions_null_device,SESSION_DEVICE_MISSING,181042,181042,181042,0,0,1.0,1.0

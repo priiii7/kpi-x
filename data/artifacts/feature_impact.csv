@@ -1,0 +1,11 @@
+feature,estimator,risk_ratio,ci_low,ci_high,planted_truth,n,n_exposed
+smart_search,naive,0.7341,0.6515,0.807,0.78,8903,3445
+smart_search,adjusted,0.7937,0.7006,0.8817,0.78,8903,3445
+smart_search,ipw,0.7916,0.6995,0.8791,0.78,8903,3445
+smart_search,oracle_adjusted,0.8317,0.7375,0.924,0.78,8903,3445
+smart_search,oracle_ipw,0.8266,0.7368,0.9175,0.78,8903,3445
+ai_summary,naive,0.8864,0.7782,1.0171,1.0,8903,2817
+ai_summary,adjusted,0.9549,0.8449,1.1047,1.0,8903,2817
+ai_summary,ipw,0.9476,0.8433,1.0972,1.0,8903,2817
+ai_summary,oracle_adjusted,0.9934,0.8788,1.1632,1.0,8903,2817
+ai_summary,oracle_ipw,0.9876,0.8691,1.1459,1.0,8903,2817

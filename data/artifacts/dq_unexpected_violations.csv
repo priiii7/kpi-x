@@ -1,0 +1,2 @@
+rule,violating_rows,action,description
+CUSTOMER_COMPANY_SIZE_MISSING,22069,flag,company_size missing for a non-Consumer customer

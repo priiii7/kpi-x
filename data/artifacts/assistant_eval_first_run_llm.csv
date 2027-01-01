@@ -1,0 +1,9 @@
+mode,applied,accepted,rejected
+bad_citation,35,0,35
+causal,35,3,32
+drop_citations,35,5,30
+faithful,35,35,0
+flip_direction,4,0,4
+hallucinate_number,35,3,32
+wrong_entity,35,0,35
+wrong_number,28,0,28

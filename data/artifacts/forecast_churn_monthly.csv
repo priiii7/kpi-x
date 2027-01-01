@@ -1,0 +1,6 @@
+series,model,mae,mape
+churn,arima,0.0016,6.0086
+churn,ets,0.0014,5.0195
+churn,ma3,0.0011,4.0699
+churn,ma6,0.0016,6.1889
+churn,naive,0.0013,4.6591

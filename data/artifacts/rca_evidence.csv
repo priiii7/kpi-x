@@ -1,0 +1,9 @@
+case,top_contributor,top_is_truth,T1_contribution_rel_pp,T1_rate_pp,T1_mix_pp,T2_slice_log_change,T2_placebo_p,T3_did_ratio,T3_placebo_p,T3_true_ratio,T3_note,T3_n_placebo_distinct
+A1 MRR churn (US x Enterprise),US|Enterprise,True,21.5273,21.534,-0.0067,1.1932,0.5738,2.6128,0.3934,5.0,hazard x5,5.0
+A1 logo churn (US x Enterprise),US|Mid-Market,False,3.3333,3.4529,-0.1195,0.4391,0.0164,,,,,
+A2 conversion (mobile),mobile,True,-15.8184,-15.5718,-0.2467,-0.6084,0.0164,0.5475,0.0164,0.55,conv x0.55,51.0
+A3 conversion (paid_social),paid_social,True,-9.1495,-3.3785,-5.771,-0.3569,0.0164,0.7042,0.0164,0.7273,55% of PS visits convert at x0.5,52.0
+A3 conversion (campaign),PS_Summer_Push_2025,True,-9.7508,0.0,-9.7508,,1.0,,,,,
+A3 visits (paid_social),paid_social,True,26.989,,,1.0706,0.0164,2.1826,0.0164,2.2,visits x2.2,52.0
+A3 CAC (paid_social),paid_social,True,36.0114,25.2619,10.7496,0.6201,0.0164,,,,,
+"A4 revenue (DE, FR)",US,False,-11.328,,,-0.3531,0.1967,0.1902,0.0164,,85% of charges fail,49.0

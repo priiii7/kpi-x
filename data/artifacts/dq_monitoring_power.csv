@@ -1,0 +1,22 @@
+feed,extra_defect_rate,detection_probability,median_daily_n
+sessions: invalid duration,0.0005,0.4591465278368751,16491
+sessions: invalid duration,0.001,0.9658717871043395,16491
+sessions: invalid duration,0.0025,0.9999999923791631,16491
+sessions: invalid duration,0.005,1.0,16491
+sessions: invalid duration,0.01,1.0,16491
+sessions: invalid duration,0.02,1.0,16491
+sessions: invalid duration,0.05,1.0,16491
+events: orphan customer,0.0005,0.7248588444552714,13788
+events: orphan customer,0.001,0.9933860067054254,13788
+events: orphan customer,0.0025,0.9999999991211074,13788
+events: orphan customer,0.005,1.0,13788
+events: orphan customer,0.01,1.0,13788
+events: orphan customer,0.02,1.0,13788
+events: orphan customer,0.05,1.0,13788
+transactions: negative or outlier amount,0.0005,0.0025268325772014127,347
+transactions: negative or outlier amount,0.001,0.010087404694231188,347
+transactions: negative or outlier amount,0.0025,0.07265394785607822,347
+transactions: negative or outlier amount,0.005,0.2763484241913025,347
+transactions: negative or outlier amount,0.01,0.6918196930418098,347
+transactions: negative or outlier amount,0.02,0.9721671994850152,347
+transactions: negative or outlier amount,0.05,0.9999968282883857,347

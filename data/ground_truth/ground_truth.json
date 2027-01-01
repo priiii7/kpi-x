@@ -1,0 +1,152 @@
+{
+  "seed": 42,
+  "scale": 2.0,
+  "planted_shifts": [
+    {
+      "id": "A1",
+      "type": "churn_spike",
+      "kpi": [
+        "churn",
+        "revenue",
+        "mrr"
+      ],
+      "start": "2025-04-01",
+      "end": "2025-06-30",
+      "dims": {
+        "country": "US",
+        "segment": "Enterprise"
+      },
+      "magnitude": "monthly churn hazard x5"
+    },
+    {
+      "id": "A2",
+      "type": "conversion_drop",
+      "kpi": [
+        "signup_conversion"
+      ],
+      "start": "2025-06-10",
+      "end": "2025-07-20",
+      "dims": {
+        "device": "mobile"
+      },
+      "magnitude": "x0.55 visit->signup"
+    },
+    {
+      "id": "A3",
+      "type": "traffic_spike_low_quality",
+      "kpi": [
+        "visits",
+        "cac",
+        "marketing_roi",
+        "signup_conversion"
+      ],
+      "start": "2025-08-01",
+      "end": "2025-09-30",
+      "dims": {
+        "channel": "paid_social",
+        "campaign": "PS_Summer_Push_2025"
+      },
+      "magnitude": "visits +120% vs channel base, conv x0.5, CPC x1.5"
+    },
+    {
+      "id": "A4",
+      "type": "payment_outage",
+      "kpi": [
+        "revenue"
+      ],
+      "start": "2025-11-12",
+      "end": "2025-11-14",
+      "dims": {
+        "country": [
+          "DE",
+          "FR"
+        ]
+      },
+      "magnitude": "85% of charges fail"
+    }
+  ],
+  "expected_non_anomalies": [
+    {
+      "id": "S1",
+      "type": "year_end_seasonal_dip",
+      "start": "2024-12-20",
+      "end": "2025-01-02",
+      "note": "activity x0.6; a seasonality-aware detector should NOT flag it"
+    },
+    {
+      "id": "S2",
+      "type": "weekend_dip",
+      "note": "weekend activity x0.5"
+    }
+  ],
+  "causal_structure": {
+    "smart_search_launch": "2024-09-01",
+    "smart_search_effect_on_churn_hazard": 0.78,
+    "ai_summary_effect_on_churn_hazard": 1.0,
+    "confounder": "latent engagement drives both adoption and retention"
+  },
+  "experiments": [
+    {
+      "experiment_id": 1,
+      "name": "Onboarding checklist",
+      "metric": "activation_7d",
+      "true_abs_effect": 0.04,
+      "note": ""
+    },
+    {
+      "experiment_id": 2,
+      "name": "Pricing page redesign",
+      "metric": "paid_conversion_30d",
+      "true_abs_effect": 0.025,
+      "note": "converts more but treatment buyers pick fewer seats (ARPU -25%): metric conflict"
+    },
+    {
+      "experiment_id": 3,
+      "name": "Annual plan nudge",
+      "metric": "paid_conversion_30d",
+      "true_abs_effect": 0.0,
+      "note": "true null"
+    },
+    {
+      "experiment_id": 4,
+      "name": "Smart-search onboarding prompt",
+      "metric": "activation_7d",
+      "true_abs_effect": 0.02,
+      "note": "real but small effect, low traffic -> underpowered"
+    },
+    {
+      "experiment_id": 5,
+      "name": "One-page checkout",
+      "metric": "paid_conversion_30d",
+      "true_abs_effect": 0.03,
+      "note": "sample-ratio mismatch injected: 12% of treatment rows dropped from logs"
+    },
+    {
+      "experiment_id": 6,
+      "name": "Dark mode default",
+      "metric": "activation_7d",
+      "true_abs_effect": 0.0,
+      "note": "true null"
+    }
+  ],
+  "injected_defects": {
+    "events_duplicate_rows": 5318,
+    "events_orphan_customer": 1105,
+    "sessions_acq_negative_duration": 1364,
+    "sessions_acq_impossible_duration": 683,
+    "sessions_acq_null_device": 134202,
+    "sessions_acq_null_region": 20182,
+    "sessions_prod_negative_duration": 937,
+    "sessions_prod_impossible_duration": 502,
+    "sessions_prod_null_device": 46840,
+    "sessions_prod_null_region": 14179,
+    "transactions_duplicate_rows": 265,
+    "transactions_negative_amount": 50,
+    "transactions_100x_outlier": 20,
+    "transactions_epoch_date": 57,
+    "transactions_future_date": 54,
+    "customers_duplicate_rows": 149,
+    "marketing_spend_null_impressions": 49,
+    "marketing_spend_schema_drift": "column 'spend' renamed 'spend_usd' from 2025-07-01"
+  }
+}

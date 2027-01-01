@@ -1,0 +1,39 @@
+case,method,n_slices,truth_ranks,rank_worst_truth,hit_top_k,rr
+A1 MRR churn (US x Enterprise),full,40,[1],1,True,1.0
+A1 MRR churn (US x Enterprise),rate_only,40,[1],1,True,1.0
+A1 MRR churn (US x Enterprise),size,40,[2],2,False,0.5
+A1 MRR churn (US x Enterprise),pct_change,40,[4],4,False,0.25
+A1 MRR churn (US x Enterprise),correlation,40,[1],1,True,1.0
+A1 logo churn (US x Enterprise),full,40,[4],4,False,0.25
+A1 logo churn (US x Enterprise),rate_only,40,[4],4,False,0.25
+A1 logo churn (US x Enterprise),size,40,[29],29,False,0.034482758620689655
+A1 logo churn (US x Enterprise),pct_change,40,[3],3,False,0.3333333333333333
+A1 logo churn (US x Enterprise),correlation,40,[12],12,False,0.08333333333333333
+A2 conversion (mobile),full,4,[1],1,True,1.0
+A2 conversion (mobile),rate_only,4,[1],1,True,1.0
+A2 conversion (mobile),size,4,[2],2,False,0.5
+A2 conversion (mobile),pct_change,4,[1],1,True,1.0
+A2 conversion (mobile),correlation,4,[1],1,True,1.0
+A3 conversion (paid_social),full,7,[1],1,True,1.0
+A3 conversion (paid_social),rate_only,7,[1],1,True,1.0
+A3 conversion (paid_social),size,7,[1],1,True,1.0
+A3 conversion (paid_social),pct_change,7,[1],1,True,1.0
+A3 conversion (paid_social),correlation,7,[4],4,False,0.25
+A3 conversion (campaign),full,50,[1],1,True,1.0
+A3 conversion (campaign),rate_only,50,[2],2,False,0.5
+A3 conversion (campaign),size,50,[2],2,False,0.5
+A3 conversion (campaign),pct_change,50,[2],2,False,0.5
+A3 conversion (campaign),correlation,50,[20],20,False,0.05
+A3 visits (paid_social),full,7,[1],1,True,1.0
+A3 visits (paid_social),size,7,[1],1,True,1.0
+A3 visits (paid_social),pct_change,7,[1],1,True,1.0
+A3 visits (paid_social),correlation,7,[7],7,False,0.14285714285714285
+A3 CAC (paid_social),full,4,[1],1,True,1.0
+A3 CAC (paid_social),rate_only,4,[1],1,True,1.0
+A3 CAC (paid_social),size,4,[4],4,False,0.25
+A3 CAC (paid_social),pct_change,4,[1],1,True,1.0
+A3 CAC (paid_social),correlation,4,[1],1,True,1.0
+"A4 revenue (DE, FR)",full,10,"[2, 3]",3,False,0.5
+"A4 revenue (DE, FR)",size,10,"[10, 9]",10,False,0.1111111111111111
+"A4 revenue (DE, FR)",pct_change,10,"[1, 2]",2,True,1.0
+"A4 revenue (DE, FR)",correlation,10,"[3, 5]",5,False,0.3333333333333333

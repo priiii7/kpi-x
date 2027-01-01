@@ -1,0 +1,13 @@
+feature,mean_abs_shap,gain_share,permutation_auc_drop
+sess_61_90,0.1619,0.1034,0.0132
+plan,0.157,0.0881,0.0207
+used_smart_search_90,0.083,0.022,0.0081
+sess_30,0.0808,0.0731,0.0042
+tickets_90,0.0694,0.0808,-0.0005
+n_features_90,0.0594,0.0268,0.0029
+sess_31_60,0.0585,0.0467,0.0029
+tickets_30,0.0557,0.1089,0.0046
+billing_cycle,0.0547,0.041,0.0098
+country,0.0458,0.0412,-0.0015
+mrr_usd,0.0346,0.0386,-0.0005
+days_since_last_session,0.0335,0.0273,0.0003

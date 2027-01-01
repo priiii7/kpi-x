@@ -1,0 +1,26 @@
+{
+ "raw_layer_score": 60.463710497130975,
+ "warehouse_score": 98.2408591916455,
+ "gates_passed": true,
+ "n_gates": 11,
+ "method": "100 x (1 - sum over defect classes of the relative distortion of the most affected headline KPI if the class were left uncorrected)",
+ "dimension_pass_rates_raw": {
+  "completeness": 0.9897114300454259,
+  "consistency": 0.9999801145595724,
+  "outlier": 0.9999247313851307,
+  "uniqueness": 0.99949281706145,
+  "validity": 0.9999360547891404
+ },
+ "dimension_pass_rates_warehouse": {
+  "completeness": 0.9903635405391228,
+  "consistency": 1.0,
+  "outlier": 1.0,
+  "uniqueness": 1.0,
+  "validity": 1.0
+ },
+ "revenue_reconciliation": {
+  "raw": 57527668.83000208,
+  "loaded": 57015243.51,
+  "removed": 512425.3199999999
+ }
+}

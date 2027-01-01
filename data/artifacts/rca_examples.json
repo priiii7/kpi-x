@@ -1,0 +1,6 @@
+{
+ "A4 revenue": "Revenue 1.43e+05 -> 9.981e+04 (-30.2%), contributions in pp of that relative change:\n  by country: US -11.3pp; DE -8.8pp; FR -3.6pp\n  by plan: Enterprise -23.8pp; Team -6.0pp; Pro -0.4pp",
+ "A2 conversion": "Visitor-to-Signup Conversion 0.04464 -> 0.03732 (-16.4%), contributions in pp of that relative change:\n  by device: mobile -15.8pp (rate -15.6, mix -0.2); desktop -0.4pp (rate -0.1, mix -0.2); tablet -0.1pp (rate -0.1, mix -0.0)\n  by channel: direct -3.8pp (rate -3.8, mix -0.0); referral -3.2pp (rate -3.1, mix -0.0); paid_search -2.7pp (rate -2.7, mix -0.0)",
+ "A3 CAC": "CAC (paid channels) 664.6 -> 909.8 (+36.9%), contributions in pp of that relative change:\n  by channel: paid_social +36.0pp (rate +25.3, mix +10.7); partnerships +5.6pp (rate +2.6, mix +3.0); paid_search -2.3pp (rate -2.2, mix -0.2)",
+ "A1 MRR churn": "MRR Churn (monthly) 0.01791 -> 0.0229 (+27.9%), contributions in pp of that relative change:\n  by segment: Enterprise +26.5pp (rate +26.5, mix +0.0); SMB +1.5pp (rate +1.5, mix -0.1); Consumer -0.0pp (rate -0.0, mix -0.0)\n  by country: US +25.4pp (rate +25.4, mix -0.0); FR +7.2pp (rate +7.1, mix +0.0); DE +1.5pp (rate +1.6, mix -0.0)"
+}
